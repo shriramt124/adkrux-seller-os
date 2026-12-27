@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "verify-data": "node --experimental-strip-types scripts/verify-data.ts"
   },
   "dependencies": {

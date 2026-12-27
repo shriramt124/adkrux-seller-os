@@ -37,7 +37,6 @@ export default function ChannelsBySku() {
     { key: "sku", label: "Master SKU", sortValue: (r) => SKUS[r.s].sku, csv: (r) => SKUS[r.s].sku, render: (r) => <span className="sku"><strong>{SKUS[r.s].sku}</strong><small>{SKUS[r.s].name}</small></span> },
     ...CHANNELS.map((name, c): Column<Row> => ({ key: `c${c}`, label: name, align: "right", sortValue: (r) => value(r.ch[c]), render: (r) => show(r.ch[c]) })),
     { key: "all", label: "Combined", align: "right", sortValue: (r) => value(r.all), render: (r) => <strong>{show(r.all)}</strong> },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [metric, drr, scale]);
 
   const needle = q.trim().toLowerCase();
