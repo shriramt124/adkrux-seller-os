@@ -8,8 +8,13 @@ import { change, channelTotals, tacos } from "@/lib/metrics.ts";
 import { inrCompact, pct } from "@/lib/format.ts";
 import { useScale } from "@/lib/hooks.ts";
 import { Delta } from "./ui";
+import amazonLogo from "./assets/channels/amazon.svg";
+import blinkitLogo from "./assets/channels/blinkit.png";
+import zeptoLogo from "./assets/channels/zepto.svg";
 
-export const CHANNEL_MARK = ["A", "B", "Z"];
+// Marketplace logos live in components/assets/channels. Zepto's is a placeholder:
+// drop the real file in with the same name to replace it.
+export const CHANNEL_LOGO = [amazonLogo, blinkitLogo, zeptoLogo];
 
 export function ChannelCards() {
   const { start, end, cmpStart, cmpEnd, scope, channel } = useApp();
@@ -23,7 +28,7 @@ export function ChannelCards() {
         return (
           <article key={name} className={`channel channel--${c} ${muted ? "is-muted" : ""}`}>
             <header className="channel__head">
-              <span className="channel__mark" aria-hidden="true">{CHANNEL_MARK[c]}</span>
+              <img className="channel__mark" src={CHANNEL_LOGO[c].src} width={32} height={32} alt="" />
               <h2>{name}</h2>
               <Delta value={change(cur.sales, prior.sales)} />
             </header>

@@ -17,6 +17,10 @@ Needs Node 20 or newer.
 
 The logo is `components/assets/adkrux-logo.png` (green and black on a transparent background) and the browser tab icon is `app/icon.png`.
 
+Marketplace logos are in `components/assets/channels/`: `amazon.svg` (Amazon's mark from Simple Icons, in Amazon's colours) and `blinkit.png` (the wordmark from blinkit.com). `zepto.svg` is a placeholder; save Zepto's real logo over it with the same name, or as `zepto.png` and change the import in `components/Channels.tsx`.
+
+UI icons come from [Lucide](https://lucide.dev) through `lucide-react`, wrapped in `components/Icons.tsx`.
+
 ## Screens
 
 | Route | Screen |
