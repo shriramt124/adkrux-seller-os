@@ -44,19 +44,3 @@ export const IconPercent = (p: P) => (<svg {...base(p)}><path d="M19 5 5 19" /><
 export const IconSort = (p: P) => (<svg {...base({ width: 12, height: 12, strokeWidth: 2, ...p })}><path d="m8 9 4-4 4 4M8 15l4 4 4-4" /></svg>);
 export const IconArrowUp = (p: P) => (<svg {...base({ width: 12, height: 12, strokeWidth: 2.2, ...p })}><path d="M7 17 17 7M9 7h8v8" /></svg>);
 export const IconArrowDown = (p: P) => (<svg {...base({ width: 12, height: 12, strokeWidth: 2.2, ...p })}><path d="M7 7l10 10M17 9v8H9" /></svg>);
-
-export function Logo({ className }: { className?: string }) {
-  // AdKrux wordmark: the K's upper arm doubles as a rising arrow.
-  return (
-    <svg className={className} viewBox="0 0 98 30" role="img" aria-label="AdKrux">
-      <text x="0" y="24" fontFamily="var(--font-display)" fontWeight="760" fontSize="25" letterSpacing="-0.5" fill="currentColor">Ad</text>
-      <g fill="none" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M34.5 6v18" />
-        <path d="M36 16 46.5 6.5" stroke="var(--logo-arrow, #4fd18b)" />
-        <path d="M41.5 6h5.5v5.5" stroke="var(--logo-arrow, #4fd18b)" />
-        <path d="m38.5 14 8.5 10" />
-      </g>
-      <text x="49" y="24" fontFamily="var(--font-display)" fontWeight="760" fontSize="25" letterSpacing="-0.5" fill="currentColor">rux</text>
-    </svg>
-  );
-}

@@ -8,9 +8,10 @@ import { fmtDay, LAST_DAY } from "@/lib/dates.ts";
 import { useStockAlerts } from "@/lib/hooks.ts";
 import {
   IconBars, IconBell, IconBox, IconBulb, IconChat, IconChevron, IconCloud, IconDoc, IconHelp, IconHome, IconKey,
-  IconMegaphone, IconMenu, IconPie, IconRupee, IconSliders, IconStore, IconTrend, Logo,
+  IconMegaphone, IconMenu, IconPie, IconRupee, IconSliders, IconStore, IconTrend,
 } from "./Icons";
 import { Dialogs } from "./Dialogs";
+import logo from "./assets/adkrux-logo.png";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 type Leaf = { label: string; href?: string; planned?: boolean };
@@ -84,7 +85,10 @@ function Sidebar() {
   return (
     <>
       <aside className={`sidebar ${navOpen ? "is-open" : ""}`} aria-label="Main navigation">
-        <Link href="/" className="sidebar__brand" aria-label="AdKrux overview"><Logo className="logo" /></Link>
+        <Link href="/" className="sidebar__brand" aria-label="AdKrux overview">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo.src} width={logo.width} height={logo.height} alt="AdKrux, ROI driven" className="logo" />
+        </Link>
         <nav className="sidebar__nav">
           {NAV.map((g) => (
             <div key={g.label} className="nav-group">

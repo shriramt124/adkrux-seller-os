@@ -13,7 +13,9 @@ npm run verify-data          # checks the demo data against the prototype's figu
 
 Needs Node 20 or newer.
 
-`STATIC_PREVIEW=1 npx next build` makes a single-page preview in `build-preview/` that switches screens on the URL hash (`#overview`, `#products`, `#sku` …, the same hashes as the prototype) and loads its files by relative path, so it can be opened from any folder or file host.
+`STATIC_PREVIEW=1 npx next build` makes a single-page preview in `build-preview/` that switches screens on the URL hash (`#overview`, `#products`, `#sku` …, the same hashes as the prototype) and loads its files by relative path, so it can be opened from any folder or file host. Run `node scripts/package-preview.mjs` afterwards to gather it into `preview-dist/` with no underscore-prefixed paths.
+
+The logo is `components/assets/adkrux-logo.png` (green and black on a transparent background) and the browser tab icon is `app/icon.png`.
 
 ## Screens
 
