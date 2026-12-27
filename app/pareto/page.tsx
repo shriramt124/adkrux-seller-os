@@ -65,7 +65,7 @@ export default function ParetoPage() {
       <Panel flush title="Lifetime vs last 30 days" actions={<SearchBox value={q} onChange={setQ} placeholder="Find SKU or listing ID" />}
         note={`Through ${fmtDay(asOf)}. Lifetime starts ${fmtDay(0)} (${asOf + 1} days) and the last 30 days start ${fmtDay(l30Start)}. Products are ranked by total sales within your filters; green marks a product climbing in the last 30 days, amber one slipping.`}>
         <DataTable columns={columns} rows={shown} rowKey={(r) => r.sku} defaultSort={{ key: "lt", dir: "desc" }}
-          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${r.name}`} footer={`${shown.length} rows, actual totals`} />
+          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${r.name}`} footer={`${shown.length} ${shown.length === 1 ? "row" : "rows"}, actual totals`} />
       </Panel>
     </>
   );

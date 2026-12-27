@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { CATEGORIES } from "@/lib/data/seed.ts";
-import { fmtRange } from "@/lib/dates.ts";
-import { IconCalendar, IconChevron, IconDownload, IconFilter } from "./Icons";
+import { IconChevron, IconDownload, IconFilter } from "./Icons";
+import { DateRangePicker } from "./DateRangePicker";
 
 export function CategorySelect() {
   const { category, setCategory } = useApp();
@@ -17,21 +17,6 @@ export function CategorySelect() {
       </select>
       <IconChevron />
     </label>
-  );
-}
-
-export function PeriodButtons() {
-  const { start, end, cmpStart, cmpEnd, openDialog } = useApp();
-  return (
-    <div className="period">
-      <button type="button" className="period__main" onClick={() => openDialog({ kind: "dates" })} aria-label={`Selected period ${fmtRange(start, end)}. Change dates`}>
-        <IconCalendar /><span>{fmtRange(start, end)}</span><IconChevron />
-      </button>
-      <span className="period__vs">vs</span>
-      <button type="button" className="period__cmp" onClick={() => openDialog({ kind: "dates" })} aria-label={`Compared with ${fmtRange(cmpStart, cmpEnd, false)}. Change comparison`}>
-        <span>{fmtRange(cmpStart, cmpEnd, false)}</span><IconChevron />
-      </button>
-    </div>
   );
 }
 
@@ -52,7 +37,7 @@ export function PageHeader({ title, subtitle, onExport, period = true, extra }: 
       </div>
       <div className="page-head__controls">
         <CategorySelect />
-        {period && <PeriodButtons />}
+        {period && <DateRangePicker />}
         {extra}
         {onExport && (
           <button type="button" className="btn btn--primary" onClick={onExport}><IconDownload />Export CSV</button>

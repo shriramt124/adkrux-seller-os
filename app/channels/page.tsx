@@ -47,7 +47,7 @@ export default function ChannelsByDate() {
         <DataTable columns={columns} rows={rows} rowKey={(r) => String(r.day)} defaultSort={{ key: "date", dir: "desc" }}
           groups={[{ label: "", span: 1 }, ...CHANNELS.map((c) => ({ label: c, span: 3 }))]}
           onRowClick={(r) => { focusDay(r.day); navigate("/channels/sku"); }} rowLabel={(r) => `Compare SKUs on ${fmtDay(r.day)}`}
-          footer={`${rows.length} rows, actual totals`} />
+          footer={`${rows.length} ${rows.length === 1 ? "row" : "rows"}, actual totals`} />
       </ChannelTabs>
     </>
   );

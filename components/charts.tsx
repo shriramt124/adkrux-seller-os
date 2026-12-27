@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import { fmtDayShort, fmtRange } from "@/lib/dates.ts";
+import { fmtDayShort, fmtMonthYear, fmtRange } from "@/lib/dates.ts";
 import { fmtMetric, inrAxis, num, type MetricKey } from "@/lib/format.ts";
 
 export const METRIC_COLOR: Record<MetricKey, string> = {
@@ -59,15 +59,16 @@ export function Sparkline({ values, color }: { values: number[]; color: string }
 export interface TrendPoint { label: number; labelEnd: number; cur: number; prior: number; priorLabel: number; priorLabelEnd: number }
 
 export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
-  points: TrendPoint[]; metric: MetricKey; drr: boolean; curLabel: string; priorLabel: string;
+  points: TrendPoint[]; metric: MetricKey; drr: boolean; curLabel: string; priorLabel: string | null;
 }) {
+  const showPrior = priorLabel !== null;
   const W = 720, H = 280, L = 54, R = 14, T = 14, B = 30;
   const [hover, setHover] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
   const color = METRIC_COLOR[metric];
 
   const { max, ticks } = useMemo(() => {
-    const m = niceMax(Math.max(1e-9, ...points.flatMap((p) => [p.cur, p.prior])));
+    const m = niceMax(Math.max(1e-9, ...points.flatMap((p) => (showPrior ? [p.cur, p.prior] : [p.cur]))));
     return { max: m, ticks: [0, 0.25, 0.5, 0.75, 1].map((f) => f * m) };
   }, [points]);
 
@@ -78,6 +79,7 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
   const area = cur.length ? `${smooth(cur)} L${cur[cur.length - 1][0]},${y(0)} L${cur[0][0]},${y(0)} Z` : "";
   const axisFmt = (v: number) => (metric === "tacos" ? `${num(v, 1)}%` : metric === "units" ? num(v, 0) : inrAxis(v));
   const every = Math.max(1, Math.ceil(points.length / 9));
+  const longSpan = points.length > 1 && points[points.length - 1].label - points[0].label > 150;
   const value = (v: number) => fmtMetric(metric, v, { drr });
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -95,11 +97,11 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
     <div className="trend">
       <div className="legend">
         <span className="legend__item"><i style={{ background: color }} />{curLabel}</span>
-        <span className="legend__item legend__item--prior"><i />{priorLabel}</span>
+        {showPrior && <span className="legend__item legend__item--prior"><i />{priorLabel}</span>}
       </div>
       <div className="trend__plot">
         <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="trend__svg" role="img"
-          aria-label={`${curLabel} compared with ${priorLabel}`}
+          aria-label={showPrior ? `${curLabel} compared with ${priorLabel}` : curLabel}
           onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
           {ticks.map((t) => (
             <g key={t}>
@@ -108,16 +110,16 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
             </g>
           ))}
           {points.map((p, i) => (i % every === 0 || i === points.length - 1) && !(i !== points.length - 1 && points.length - 1 - i < every * 0.6) ? (
-            <text key={i} x={x(i)} y={H - 8} textAnchor={i === points.length - 1 && points.length > 1 ? "end" : i === 0 && points.length > 1 ? "start" : "middle"} className="axis">{fmtDayShort(p.label)}</text>
+            <text key={i} x={x(i)} y={H - 8} textAnchor={i === points.length - 1 && points.length > 1 ? "end" : i === 0 && points.length > 1 ? "start" : "middle"} className="axis">{longSpan ? fmtMonthYear(p.label) : fmtDayShort(p.label)}</text>
           ) : null)}
           <path d={area} fill={color} opacity=".07" />
-          <path d={smooth(prior)} fill="none" className="line-prior" />
+          {showPrior && <path d={smooth(prior)} fill="none" className="line-prior" />}
           <path d={smooth(cur)} fill="none" stroke={color} strokeWidth="2.25" strokeLinejoin="round" />
           {cur.length > 0 && <circle cx={cur[cur.length - 1][0]} cy={cur[cur.length - 1][1]} r="3.5" fill={color} />}
           {h && hover !== null && (
             <g>
               <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} className="crosshair" />
-              <circle cx={x(hover)} cy={y(h.prior)} r="3.5" className="dot-prior" />
+              {showPrior && <circle cx={x(hover)} cy={y(h.prior)} r="3.5" className="dot-prior" />}
               <circle cx={x(hover)} cy={y(h.cur)} r="4.5" fill="var(--surface)" stroke={color} strokeWidth="2" />
             </g>
           )}
@@ -125,7 +127,7 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
         {h && hover !== null && (
           <div className="tip" style={{ left: `${(x(hover) / W) * 100}%` }} role="status">
             <div><span className="tip__k">{fmtRange(h.label, h.labelEnd, false)}</span><strong>{value(h.cur)}</strong></div>
-            <div className="tip__prior"><span className="tip__k">{fmtRange(h.priorLabel, h.priorLabelEnd, false)}</span><span>{value(h.prior)}</span></div>
+            {showPrior && <div className="tip__prior"><span className="tip__k">{fmtRange(h.priorLabel, h.priorLabelEnd, false)}</span><span>{value(h.prior)}</span></div>}
           </div>
         )}
       </div>

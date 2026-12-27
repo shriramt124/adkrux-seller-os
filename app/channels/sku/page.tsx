@@ -61,7 +61,7 @@ export default function ChannelsBySku() {
         </header>
         <p className="panel__note">{fmtRange(start, end, false)}, the selected period. Listings are matched by master SKU.</p>
         <DataTable key={metric} columns={columns} rows={shown} rowKey={(r) => String(r.s)} defaultSort={{ key: "all", dir: metric === "tacos" ? "asc" : "desc" }}
-          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${SKUS[r.s].name}`} footer={`${shown.length} rows, actual totals`} />
+          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${SKUS[r.s].name}`} footer={`${shown.length} ${shown.length === 1 ? "row" : "rows"}, actual totals`} />
       </ChannelTabs>
     </>
   );

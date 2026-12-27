@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { DashboardTop } from "@/components/Dashboard";
 import { CATEGORY_COLOR } from "@/components/charts";
 import { CategoryPanel, useCategoryRows } from "@/components/blocks";
-import { DataTable, Delta, downloadCsv, Panel, tableCsv, type Column } from "@/components/ui";
+import { DataTable, Delta, downloadCsv, Panel, tableCsv, useCmpColumns, type Column } from "@/components/ui";
 
 type Row = ReturnType<typeof useCategoryRows>[number];
 
@@ -18,7 +18,7 @@ export default function CategoriesPage() {
   const scale = useScale();
   const { drr, setCategory } = useApp();
   const navigate = useNavigate();
-  const columns = useMemo<Column<Row>[]>(() => [
+  const allColumns = useMemo<Column<Row>[]>(() => [
     { key: "category", label: "Category", sortValue: (r) => r.category, render: (r) => <span className="cat"><i style={{ background: CATEGORY_COLOR[r.category] }} /><strong>{r.category}</strong></span> },
     { key: "asins", label: "ASINs", align: "right", sortValue: (r) => r.asins, render: (r) => r.asins },
     { key: "sales", label: "Sales", align: "right", sortValue: (r) => r.cur.sales, csv: (r) => Math.round(scale(r.cur).sales), render: (r) => <strong>{inrFull(scale(r.cur).sales)}</strong> },
@@ -29,6 +29,7 @@ export default function CategoriesPage() {
     { key: "tacos", label: "TACoS", align: "right", sortValue: (r) => r.tacos, csv: (r) => r.tacos.toFixed(2), render: (r) => pct(r.tacos) },
     { key: "share", label: "Sales share", align: "right", sortValue: (r) => r.share, csv: (r) => r.share.toFixed(2), render: (r) => pct(r.share) },
   ], [scale, drr]);
+  const columns = useCmpColumns(allColumns);
   return (
     <>
       <PageHeader title="Category performance" onExport={() => downloadCsv("adkrux-categories.csv", tableCsv(columns, rows))} />

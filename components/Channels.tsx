@@ -16,7 +16,7 @@ import zeptoLogo from "./assets/channels/zepto.png";
 export const CHANNEL_LOGO = [amazonLogo, blinkitLogo, zeptoLogo];
 
 export function ChannelCards() {
-  const { start, end, cmpStart, cmpEnd, scope, channel } = useApp();
+  const { start, end, cmpStart, cmpEnd, scope, channel, hasCmp } = useApp();
   const scale = useScale();
   return (
     <div className="channels">
@@ -32,7 +32,7 @@ export function ChannelCards() {
               <Delta value={change(cur.sales, prior.sales)} />
             </header>
             <p className="channel__value">{inrCompact(scale(cur).sales)}</p>
-            <p className="channel__cmp">Sales, vs {inrCompact(scale(prior).sales)}</p>
+            <p className="channel__cmp">{hasCmp ? `Sales, vs ${inrCompact(scale(prior).sales)}` : "Sales, no comparison"}</p>
             <dl className="channel__foot">
               <div><dt>Spend</dt><dd>{inrCompact(scale(cur).spend)}</dd></div>
               <div><dt>TACoS</dt><dd>{pct(tacos(cur))}</dd></div>

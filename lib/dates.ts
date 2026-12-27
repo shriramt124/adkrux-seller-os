@@ -46,3 +46,9 @@ export function fmtRange(start: number, end: number, withYear = true): string {
 export function weekday(day: number): number {
   return dayToDate(day).getUTCDay();
 }
+
+/** "Mar 26", for chart axes that span many months. */
+export function fmtMonthYear(day: number): string {
+  const d = dayToDate(day);
+  return `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
+}

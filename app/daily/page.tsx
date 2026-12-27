@@ -8,7 +8,7 @@ import { inrFull, pct, units as fmtUnits } from "@/lib/format.ts";
 import { PageHeader } from "@/components/PageHeader";
 import { DashboardTop } from "@/components/Dashboard";
 import { RankBars } from "@/components/charts";
-import { DataTable, Delta, downloadCsv, Panel, tableCsv, type Column } from "@/components/ui";
+import { DataTable, Delta, downloadCsv, Panel, tableCsv, useCmpColumns, type Column } from "@/components/ui";
 
 interface Row { day: number; prior: number; cur: { sales: number; units: number; spend: number }; priorSales: number; change: number; tacos: number; share: number }
 
@@ -24,7 +24,7 @@ export default function DailyPage() {
     }));
   }, [start, end, cmpStart, cmpEnd, scope]);
 
-  const columns = useMemo<Column<Row>[]>(() => [
+  const allColumns = useMemo<Column<Row>[]>(() => [
     { key: "date", label: "Date", sortValue: (r) => r.day, csv: (r) => fmtDay(r.day), render: (r) => <strong>{fmtDay(r.day)}</strong> },
     { key: "pdate", label: "Prior date", sortValue: (r) => r.prior, csv: (r) => fmtDay(r.prior), cellClass: () => "muted", render: (r) => fmtDay(r.prior) },
     { key: "sales", label: "Sales", align: "right", sortValue: (r) => r.cur.sales, csv: (r) => Math.round(r.cur.sales), render: (r) => <strong>{inrFull(r.cur.sales)}</strong> },
@@ -35,6 +35,7 @@ export default function DailyPage() {
     { key: "tacos", label: "TACoS", align: "right", sortValue: (r) => r.tacos, csv: (r) => r.tacos.toFixed(2), render: (r) => pct(r.tacos) },
     { key: "share", label: "Sales share", align: "right", sortValue: (r) => r.share, csv: (r) => r.share.toFixed(2), render: (r) => pct(r.share) },
   ], []);
+  const columns = useCmpColumns(allColumns);
 
   const top = [...rows].sort((a, b) => b.cur.sales - a.cur.sales).slice(0, 5);
   return (

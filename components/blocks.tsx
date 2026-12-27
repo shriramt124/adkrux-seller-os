@@ -8,12 +8,12 @@ import { inrCompact, inrFull, pct, units as fmtUnits } from "@/lib/format.ts";
 import { useScale, useSkuRows, type SkuRow } from "@/lib/hooks.ts";
 import { CATEGORY_COLOR, Donut } from "./charts";
 import { ProductThumb } from "./ProductThumb";
-import { Delta, Panel, type Column } from "./ui";
+import { Delta, Panel, useCmpColumns, type Column } from "./ui";
 
 export function useProductColumns(): Column<SkuRow>[] {
   const { drr, days } = useApp();
   const scale = useScale();
-  return useMemo(() => [
+  const cols = useMemo<Column<SkuRow>[]>(() => [
     {
       key: "product", label: "Product / SKU", sortValue: (r) => r.name, csv: (r) => `${r.name} (${r.sku})`,
       render: (r) => (
@@ -32,6 +32,7 @@ export function useProductColumns(): Column<SkuRow>[] {
     { key: "tacos", label: "TACoS", align: "right", sortValue: (r) => r.tacos, csv: (r) => r.tacos.toFixed(2), render: (r) => pct(r.tacos) },
     { key: "stock", label: "Stock", align: "right", sortValue: (r) => r.stock, cellClass: (r) => (r.cover < 7 ? "cell-warn" : undefined), render: (r) => fmtUnits(r.stock) },
   ], [drr, days, scale]);
+  return useCmpColumns(cols);
 }
 
 export function useCategoryRows() {

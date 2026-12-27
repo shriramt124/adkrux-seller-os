@@ -25,7 +25,7 @@ const KPIS: { key: MetricKey; label: string; drrLabel: string; icon: ComponentTy
 ];
 
 export function KpiBand() {
-  const { metric, setMetric, drr } = useApp();
+  const { metric, setMetric, drr, hasCmp } = useApp();
   const { cur, prior } = useTotals();
   const scale = useScale();
   const daily = useDaily();
@@ -47,7 +47,7 @@ export function KpiBand() {
             <span className="kpi__value">{show(k.key, c)}</span>
             <span className="kpi__cmp">
               <Delta value={delta} unit={k.key === "tacos" ? "pp" : "%"} goodWhen={k.key === "tacos" ? "down" : k.key === "spend" ? "none" : "up"} />
-              <span>vs {show(k.key, p)}</span>
+              <span>{hasCmp ? `vs ${show(k.key, p)}` : "No comparison"}</span>
             </span>
             <Sparkline values={daily.cur.map((d) => val(k.key, d))} color={METRIC_COLOR[k.key]} />
           </button>
@@ -67,7 +67,7 @@ function blocks(arr: Totals[], size: number): { from: number; to: number; t: Tot
 }
 
 export function TrendPanel() {
-  const { metric, drr, start, end, cmpStart, cmpEnd } = useApp();
+  const { metric, drr, start, end, cmpStart, cmpEnd, hasCmp } = useApp();
   const [weekly, setWeekly] = useState(false);
   const daily = useDaily();
 
@@ -98,7 +98,7 @@ export function TrendPanel() {
         <button type="button" aria-pressed={weekly} onClick={() => setWeekly(true)}>Weekly</button>
       </div>
     }>
-      <TrendChart points={points} metric={metric} drr={drr} curLabel={fmtRange(start, end, false)} priorLabel={fmtRange(cmpStart, cmpEnd, false)} />
+      <TrendChart points={points} metric={metric} drr={drr} curLabel={fmtRange(start, end, end - start > 300)} priorLabel={hasCmp ? fmtRange(cmpStart, cmpEnd, end - start > 300) : null} />
     </Panel>
   );
 }

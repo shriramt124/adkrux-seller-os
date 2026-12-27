@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useApp } from "@/lib/store.tsx";
 import { IconArrowDown, IconArrowUp, IconChevronLeft, IconChevronRight, IconClose, IconSearch, IconSort } from "./Icons";
 
 /** Change badge. tone decides colour: good change is green, bad is red, neutral grey. */
 export function Delta({ value, unit = "%", goodWhen = "up" }: { value: number; unit?: "%" | "pp"; goodWhen?: "up" | "down" | "none" }) {
+  const { hasCmp } = useApp();
+  if (!hasCmp) return <span className="delta delta--neutral" title="No comparison period chosen">–<span className="sr-only">no comparison</span></span>;
   if (!Number.isFinite(value)) return <span className="delta delta--neutral">New</span>;
   const up = value >= 0;
   const tone = goodWhen === "none" ? "neutral" : (up === (goodWhen === "up") ? "good" : "bad");
@@ -166,7 +169,7 @@ export function DataTable<T>({
             </div>
           </>
         ) : (
-          <span>{footer ?? `${sorted.length} rows`}</span>
+          <span>{footer ?? `${sorted.length} ${sorted.length === 1 ? "row" : "rows"}`}</span>
         )}
       </div>
     </div>
@@ -219,4 +222,11 @@ export function downloadCsv(name: string, rows: (string | number)[][]) {
 export function tableCsv<T>(columns: Column<T>[], rows: T[]): (string | number)[][] {
   const head = columns.map((c) => (typeof c.label === "string" ? c.label : c.key));
   return [head, ...rows.map((r) => columns.map((c) => (c.csv ? c.csv(r) : c.sortValue ? c.sortValue(r) : "")))];
+}
+
+const CMP_KEYS = new Set(["prior", "pdate", "psales", "change"]);
+/** Drops the prior-period columns when no comparison period is chosen. */
+export function useCmpColumns<T>(cols: Column<T>[]): Column<T>[] {
+  const { hasCmp } = useApp();
+  return useMemo(() => (hasCmp ? cols : cols.filter((c) => !CMP_KEYS.has(c.key))), [cols, hasCmp]);
 }

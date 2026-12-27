@@ -37,7 +37,7 @@ export default function InventoryPage() {
       <Panel flush title="Stock by product" actions={<SearchBox value={q} onChange={setQ} placeholder="Find SKU or listing ID" />}
         note={`Latest stock as of ${fmtDay(LAST_DAY)}. Cover uses the selected sales period, and anything under 7 days is flagged${low ? ` (${low} ${low === 1 ? "product" : "products"} now)` : ""}.`}>
         <DataTable columns={columns} rows={shown} rowKey={(r) => r.sku} defaultSort={{ key: "cover", dir: "asc" }}
-          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${SKUS[r.s].name}`} footer={`${shown.length} rows, actual totals`} />
+          onRowClick={(r) => openDialog({ kind: "product", sku: r.s })} rowLabel={(r) => `Open ${SKUS[r.s].name}`} footer={`${shown.length} ${shown.length === 1 ? "row" : "rows"}, actual totals`} />
       </Panel>
     </>
   );
