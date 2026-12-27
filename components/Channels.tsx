@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { AppLink, usePath } from "@/lib/router.tsx";
 import type { ReactNode } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { CHANNELS } from "@/lib/data/seed.ts";
@@ -48,12 +47,12 @@ const TABS = [
 ];
 
 export function ChannelTabs({ children }: { children: ReactNode }) {
-  const path = usePathname();
+  const path = usePath();
   return (
     <section className="panel panel--flush">
       <nav className="tabs" aria-label="Channel views">
         {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className={`tabs__item ${path === t.href ? "is-active" : ""}`} aria-current={path === t.href ? "page" : undefined}>{t.label}</Link>
+          <AppLink key={t.href} href={t.href} className={`tabs__item ${path === t.href ? "is-active" : ""}`} aria-current={path === t.href ? "page" : undefined}>{t.label}</AppLink>
         ))}
       </nav>
       {children}

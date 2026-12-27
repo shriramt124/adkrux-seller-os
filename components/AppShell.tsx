@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { AppLink as Link, usePath } from "@/lib/router.tsx";
 import { useEffect, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { CHANNELS, WORKSPACE } from "@/lib/data/seed.ts";
@@ -71,7 +70,7 @@ function isActive(path: string, item: Item) {
 }
 
 function Sidebar() {
-  const path = usePathname();
+  const path = usePath();
   const { openDialog, navOpen, setNavOpen } = useApp();
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
@@ -149,7 +148,7 @@ function Sidebar() {
 }
 
 function Topbar() {
-  const path = usePathname();
+  const path = usePath();
   const { channel, setChannel, drr, setDrr, openDialog, navOpen, setNavOpen } = useApp();
   const alerts = useStockAlerts();
   const channelLocked = path === "/channels/mapping";

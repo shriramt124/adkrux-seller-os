@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { AppLink, useNavigate } from "@/lib/router.tsx";
 import { useMemo } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { CATEGORIES } from "@/lib/data/seed.ts";
@@ -52,11 +51,11 @@ export function CategoryPanel({ viewAll = false }: { viewAll?: boolean }) {
   const cats = useCategoryRows();
   const scale = useScale();
   const { drr, setCategory } = useApp();
-  const router = useRouter();
+  const navigate = useNavigate();
   const total = cats.reduce((a, c) => a + c.cur.sales, 0);
-  const pick = (c: string) => { setCategory(c); router.push("/products"); };
+  const pick = (c: string) => { setCategory(c); navigate("/products"); };
   return (
-    <Panel title="Sales by category" className="panel--side" actions={viewAll ? <Link href="/categories" className="link">View all</Link> : undefined}>
+    <Panel title="Sales by category" className="panel--side" actions={viewAll ? <AppLink href="/categories" className="link">View all</AppLink> : undefined}>
       <Donut items={cats.map((c) => ({ label: c.category, value: c.cur.sales }))} centerLabel={drr ? "Sales / day" : "Total sales"}
         centerValue={inrCompact(scale({ sales: total, units: 0, spend: 0 }).sales)} onPick={pick} />
       <ul className="legend-list">

@@ -13,6 +13,8 @@ npm run verify-data          # checks the demo data against the prototype's figu
 
 Needs Node 20 or newer.
 
+`STATIC_PREVIEW=1 npx next build` makes a single-page preview in `build-preview/` that switches screens on the URL hash (`#overview`, `#products`, `#sku` …, the same hashes as the prototype) and loads its files by relative path, so it can be opened from any folder or file host.
+
 ## Screens
 
 | Route | Screen |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@/lib/router.tsx";
 import { useMemo } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { useScale } from "@/lib/hooks.ts";
@@ -17,7 +17,7 @@ export default function CategoriesPage() {
   const rows = useCategoryRows();
   const scale = useScale();
   const { drr, setCategory } = useApp();
-  const router = useRouter();
+  const navigate = useNavigate();
   const columns = useMemo<Column<Row>[]>(() => [
     { key: "category", label: "Category", sortValue: (r) => r.category, render: (r) => <span className="cat"><i style={{ background: CATEGORY_COLOR[r.category] }} /><strong>{r.category}</strong></span> },
     { key: "asins", label: "ASINs", align: "right", sortValue: (r) => r.asins, render: (r) => r.asins },
@@ -35,7 +35,7 @@ export default function CategoriesPage() {
       <DashboardTop side={<CategoryPanel />} />
       <Panel flush title="Sales by category" note="Select a category to see its products.">
         <DataTable columns={columns} rows={rows} rowKey={(r) => r.category} defaultSort={{ key: "sales", dir: "desc" }}
-          onRowClick={(r) => { setCategory(r.category); router.push("/products"); }} rowLabel={(r) => `Show ${r.category} products`}
+          onRowClick={(r) => { setCategory(r.category); navigate("/products"); }} rowLabel={(r) => `Show ${r.category} products`}
           footer={`${rows.length} categories`} />
       </Panel>
     </>

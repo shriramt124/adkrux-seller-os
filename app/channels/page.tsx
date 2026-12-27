@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@/lib/router.tsx";
 import { useMemo } from "react";
 import { useApp } from "@/lib/store.tsx";
 import { CHANNELS } from "@/lib/data/seed.ts";
@@ -15,7 +15,7 @@ interface Row { day: number; ch: Totals[] }
 
 export default function ChannelsByDate() {
   const { start, end, scope, focusDay } = useApp();
-  const router = useRouter();
+  const navigate = useNavigate();
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
     for (let d = start; d <= end; d++) out.push({ day: d, ch: [0, 1, 2].map((c) => channelTotals(c, d, d, scope)) });
@@ -46,7 +46,7 @@ export default function ChannelsByDate() {
         <p className="panel__note">Each row covers one day. Select a date to compare units by SKU on that day.</p>
         <DataTable columns={columns} rows={rows} rowKey={(r) => String(r.day)} defaultSort={{ key: "date", dir: "desc" }}
           groups={[{ label: "", span: 1 }, ...CHANNELS.map((c) => ({ label: c, span: 3 }))]}
-          onRowClick={(r) => { focusDay(r.day); router.push("/channels/sku"); }} rowLabel={(r) => `Compare SKUs on ${fmtDay(r.day)}`}
+          onRowClick={(r) => { focusDay(r.day); navigate("/channels/sku"); }} rowLabel={(r) => `Compare SKUs on ${fmtDay(r.day)}`}
           footer={`${rows.length} rows, actual totals`} />
       </ChannelTabs>
     </>
