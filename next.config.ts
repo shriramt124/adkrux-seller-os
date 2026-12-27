@@ -8,7 +8,7 @@ const nextConfig: NextConfig = preview
   ? {
       reactStrictMode: true,
       output: "export",
-      distDir: "build-preview",
+      distDir: process.env.PREVIEW_BUILD_DIR || "build-preview",
       assetPrefix: ".",
       images: { unoptimized: true },
       env: { NEXT_PUBLIC_HASH_ROUTER: "1" },

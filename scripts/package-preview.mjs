@@ -1,11 +1,13 @@
 // Packs the STATIC_PREVIEW build into preview-dist/: one index.html plus assets/, all relative paths,
 // no file or folder names starting with "_" (some static hosts reserve those).
 // Usage: STATIC_PREVIEW=1 npx next build && node scripts/package-preview.mjs
+// For a clean build in a new folder: PREVIEW_BUILD_DIR=build-preview-2 STATIC_PREVIEW=1 npx next build
+// && node scripts/package-preview.mjs build-preview-2 preview-dist-2
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const src = "build-preview";
-const out = "preview-dist";
+const src = process.argv[2] || "build-preview";
+const out = process.argv[3] || "preview-dist";
 if (!existsSync(join(src, "index.html"))) throw new Error("Run STATIC_PREVIEW=1 npx next build first.");
 mkdirSync(join(out, "assets/static"), { recursive: true });
 for (const dir of ["chunks", "media"]) cpSync(join(src, "_next/static", dir), join(out, "assets/static", dir), { recursive: true });
