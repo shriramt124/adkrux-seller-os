@@ -10,10 +10,9 @@ import { useScale } from "@/lib/hooks.ts";
 import { Delta } from "./ui";
 import amazonLogo from "./assets/channels/amazon.svg";
 import blinkitLogo from "./assets/channels/blinkit.png";
-import zeptoLogo from "./assets/channels/zepto.svg";
+import zeptoLogo from "./assets/channels/zepto.png";
 
-// Marketplace logos live in components/assets/channels. Zepto's is a placeholder:
-// drop the real file in with the same name to replace it.
+// Marketplace logos live in components/assets/channels.
 export const CHANNEL_LOGO = [amazonLogo, blinkitLogo, zeptoLogo];
 
 export function ChannelCards() {
