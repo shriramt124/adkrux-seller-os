@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { fmtDayShort, fmtMonthYear, fmtRange } from "@/lib/dates.ts";
 import { fmtMetric, inrAxis, num, type MetricKey } from "@/lib/format.ts";
 
@@ -62,9 +62,18 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
   points: TrendPoint[]; metric: MetricKey; drr: boolean; curLabel: string; priorLabel: string | null;
 }) {
   const showPrior = priorLabel !== null;
-  const W = 720, H = 280, L = 54, R = 14, T = 14, B = 30;
+  // Draw at the width the chart really has, so labels stay readable on phones.
+  const [W, setW] = useState(720);
+  const H = W < 520 ? 230 : 280, L = W < 520 ? 44 : 54, R = 14, T = 14, B = 30;
   const [hover, setHover] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const box = ref.current?.parentElement;
+    if (!box) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.min(1000, Math.round(e.contentRect.width)))));
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
   const color = METRIC_COLOR[metric];
 
   const { max, ticks } = useMemo(() => {
@@ -78,7 +87,7 @@ export function TrendChart({ points, metric, drr, curLabel, priorLabel }: {
   const prior = points.map((p, i) => [x(i), y(p.prior)] as [number, number]);
   const area = cur.length ? `${smooth(cur)} L${cur[cur.length - 1][0]},${y(0)} L${cur[0][0]},${y(0)} Z` : "";
   const axisFmt = (v: number) => (metric === "tacos" ? `${num(v, 1)}%` : metric === "units" ? num(v, 0) : inrAxis(v));
-  const every = Math.max(1, Math.ceil(points.length / 9));
+  const every = Math.max(1, Math.ceil(points.length / Math.max(3, Math.floor((W - L) / 76))));
   const longSpan = points.length > 1 && points[points.length - 1].label - points[0].label > 150;
   const value = (v: number) => fmtMetric(metric, v, { drr });
 

@@ -79,12 +79,12 @@ function Sidebar() {
     NAV.forEach((g) => g.items.forEach((i) => {
       if (i.children && isActive(path, i)) setOpen((o) => ({ ...o, [i.label]: true }));
     }));
-    if (window.matchMedia("(max-width: 900px)").matches) setNavOpen(false);
+    if (window.matchMedia("(max-width: 900px)").matches) setNavOpen(null);
   }, [path, setNavOpen]);
 
   return (
     <>
-      <aside className={`sidebar ${navOpen ? "is-open" : ""}`} aria-label="Main navigation">
+      <aside className={`sidebar ${navOpen === true ? "is-open" : ""}`} aria-label="Main navigation">
         <Link href="/" className="sidebar__brand" aria-label="AdKrux overview">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo.src} width={logo.width} height={logo.height} alt="AdKrux, ROI driven" className="logo" />
@@ -146,7 +146,7 @@ function Sidebar() {
           ))}
         </nav>
       </aside>
-      <div className={`scrim ${navOpen ? "is-open" : ""}`} onClick={() => setNavOpen(false)} aria-hidden="true" />
+      <div className={`scrim ${navOpen === true ? "is-open" : ""}`} onClick={() => setNavOpen(null)} aria-hidden="true" />
     </>
   );
 }
@@ -158,7 +158,10 @@ function Topbar() {
   const channelLocked = path === "/channels/mapping";
   return (
     <header className="topbar">
-      <button type="button" className="icon-btn" aria-label="Toggle menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}><IconMenu /></button>
+      <button type="button" className="icon-btn" aria-label="Toggle menu" aria-expanded={navOpen ?? undefined} onClick={() => {
+        const open = navOpen ?? !window.matchMedia("(max-width: 900px)").matches;
+        setNavOpen(!open);
+      }}><IconMenu /></button>
       <div className="topbar__brand">
         <strong>{WORKSPACE.brand}</strong>
         <span className="tag">Demo data</span>
@@ -192,7 +195,7 @@ function Topbar() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { navOpen } = useApp();
   return (
-    <div className={`shell ${navOpen ? "" : "shell--collapsed"}`}>
+    <div className={`shell ${navOpen === false ? "shell--collapsed" : ""}`}>
       <Sidebar />
       <div className="shell__main">
         <Topbar />

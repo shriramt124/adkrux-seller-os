@@ -40,7 +40,8 @@ interface AppState extends Period {
   mapping: Mapping;
   scope: Scope;
   dialog: DialogState;
-  navOpen: boolean;
+  /** null = automatic: open on wide screens, closed on phones and small tablets. */
+  navOpen: boolean | null;
   setPeriod: (p: Period) => void;
   focusDay: (day: number) => void;
   setChannel: (c: number | null) => void;
@@ -50,7 +51,7 @@ interface AppState extends Period {
   saveMapping: (m: Mapping) => void;
   openDialog: (d: DialogState) => void;
   closeDialog: () => void;
-  setNavOpen: (v: boolean) => void;
+  setNavOpen: (v: boolean | null) => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -97,7 +98,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [metric, setMetric] = useState<MetricKey>("sales");
   const [mapping, setMapping] = useState<Mapping>(DEFAULT_MAPPING);
   const [dialog, setDialog] = useState<DialogState>(null);
-  const [navOpen, setNavOpen] = useState(true);
+  const [navOpen, setNavOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
     try {
@@ -110,7 +111,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore unreadable saved mapping */
     }
-    if (window.matchMedia("(max-width: 900px)").matches) setNavOpen(false);
     const fromUrl = periodFromSearch(window.location.search);
     if (fromUrl) setPeriodState(fromUrl);
     setUrlRead(true);
